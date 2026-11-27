@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prayer Admin - Owner Only</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#f1f5f9;color:#172554}
+header{background:var(--main,#071d49);color:white;padding:20px;text-align:center} header h1{font-size:20px;margin:0}
+main{max-width:620px;margin:20px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:15px;box-shadow:0 5px 20px #0001;margin-bottom:15px}
+h2{text-align:center;color:#071d49} h3{color:#071d49}
+input,select,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+button{width:100%;padding:13px;margin-top:10px;background:#071d49;color:white;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+.secondary{background:#0d9488} .gold{background:#f59e0b;color:#111} .red{background:#dc2626} .purple{background:#7c3aed} .backBtn{background:#64748b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:#eff6ff;padding:15px;border-radius:10px;text-align:center} .box b{font-size:20px;display:block}
+.page{display:none} .small{font-size:13px;color:#64748b;text-align:center}
+.row{border-bottom:1px solid #e2e8f0;padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row button{width:auto;padding:8px 12px;font-size:13px;margin:0}
+.notif{background:#fffbeb;border:1px solid #fde68a;padding:12px;border-radius:10px;margin-top:10px}
+.template{border:2px solid #e2e8f0;padding:12px;border-radius:10px;text-align:center;cursor:pointer;margin-top:10px}
+.template.active{border-color:#071d49;background:#eff6ff}
+</style>
+</head>
+<body>
+<header><h1 id="siteTitle">PRAYER ADMIN</h1><p style="color:#cbd5e1">Owner Only - Separate Website</p></header>
+<main>
+
+<div class="card" id="adminLogin">
+<h2>Admin Login</h2>
+<input id="adminEmail" type="email" placeholder="Admin Email">
+<input id="adminPass" type="password" placeholder="Admin Password">
+<button type="button" id="btnAdminLogin">Login As Admin</button>
+<p id="adminMsg" style="text-align:center"></p>
+<p class="small">Only you fit enter here. Customer no go see this page.</p>
+</div>
+
+<div id="adminDash" style="display:none">
+<div class="card"><h2>Admin Dashboard 🔔 3 New</h2><div class="grid"><div class="box"><small>Total Users</small><b>128</b></div><div class="box"><small>Total Resellers</small><b>12</b></div><div class="box"><small>My Earnings</small><b style="color:#059669">₦48,500</b></div><div class="box"><small>Pending Withdraw</small><b>2</b></div></div><div class="notif"><b>🔔 Latest:</b><br>• John request withdraw ₦5,000<br>• New Reseller: James Data Hub join<br>• Payment Point: ₦10,000 received</div></div>
+<div class="card"><h3>⚡ Admin Quick Actions - All Go Click</h3>
+<button class="secondary" type="button" data-goto="fund-page">💳 Fund Customer Wallet</button>
+<button type="button" data-goto="withdraw-page">🏦 Approve Customer Withdraw</button>
+<button type="button" data-goto="transactions-page">📋 Transaction History - ALL</button>
+<button class="purple" type="button" data-goto="notif-page">🔔 Notification Box - Send To Users</button>
+<button type="button" data-goto="users-page">👥 Track Customer Details</button>
+<button class="gold" type="button" data-goto="resellers-page">🚀 All Resellers</button>
+<button type="button" data-goto="prices-page">💰 Prices + Plans (From API)</button>
+<button type="button" data-goto="apis-page">🔑 My APIs - Owner Only</button>
+<button type="button" data-goto="template-page">🎨 Templates & Design</button>
+<button type="button" data-goto="settings-page">⚙️ Settings - Many Things</button>
+<button class="gold" type="button" data-goto="my-earning-page">💰 Withdraw My Earnings To My Bank</button>
+<button class="red" type="button" id="btnLogout">Logout</button>
+</div></div>
+
+<div class="card page" id="fund-page"><h2>Fund Customer Wallet</h2><input id="fundEmail" placeholder="Customer Email"><input id="fundAmount" type="number" placeholder="Amount e.g 5000"><select><option>Payment Point - Static</option><option>Payment Point - Dynamic</option><option>XixaPay - Static</option><option>XixaPay - Dynamic</option><option>PayVessel - Static</option><option>PayVessel - Dynamic</option><option>Flutterwave</option><option>Paystack</option></select><button class="secondary" type="button" id="btnFund">Credit Wallet Now</button><p id="fundMsg" style="text-align:center"></p><button class="backBtn" type="button" data-back>← Back</button></div>
+
+<div class="card page" id="withdraw-page"><h2>Approve Customer Withdraw</h2><div class="row"><span><b>John - ₦5,000</b><br><small>GTBank 0123456789</small></span><button class="secondary" type="button" data-approve>Approve</button><button class="red" type="button" data-reject>Reject</button></div><div class="row"><span><b>Mary - ₦2,000</b><br><small>Opay 0803...</small></span><button class="secondary" type="button" data-approve>Approve</button><button class="red" type="button" data-reject>Reject</button></div><button class="backBtn" type="button" data-back>← Back</button></div>
+
+<div class="card page" id="transactions-page"><h2>📋 Transaction History - ALL</h2><select><option>All Transactions</option><option>Data</option><option>Airtime</option><option>Electricity</option><option>Cable</option><option>Wallet Funding</option><option>Withdraw</option></select><div class="row"><span><b>Data - MTN 1GB</b><br><small>john@gmail.com • ₦270 • Success</small></span><b style="color:green">Success</b></div><div class="row"><span><b>Airtime ₦500</b><br><small>mary@gmail.com • Success</small></span><b style="color:green">Success</b></div><div class="row"><span><b>Funding ₦10,000</b><br><small>james@gmail.com • Payment Point Static</small></span><b style="color:green">Success</b></div><div class="row"><span><b>Electricity ₦2,000</b><br><small>IKEDC • Token 1234-5678</small></span><b style="color:orange">Pending</b></div><button class="backBtn" type="button" data-back>← Back</button></div>
+
+<div class="card page" id="notif-page"><h2>🔔 Notification Box</h2><select><option>All Users</option><option>All Resellers Only</option><option>One User</option></select><input id="notifEmail" placeholder="If One User, enter email"><input id="notifTitle" placeholder="Title e.g Network Issue"><textarea id="notifMsg" placeholder="Type your message..."></textarea><button class="purple" type="button" id="btnSendNotif">Send Notification</button><p id="notifSent" style="text-align:center"></p><h3>Past Notifications</h3><div class="notif"><b>To All:</b> Welcome to Prayer! Fund wallet to start.</div><button class="backBtn" type="button" data-back>← Back</button></div>
+
+<div class="card page" id="users-page"><h2>👥 Track Customer Details</h2><p class="small">Click View to see full details + history.</p><div class="row"><span><b>John Ade - john@gmail.com</b><br><small>Phone: 0803... • Wallet: ₦2,500 • Funded: ₦20,000 • Spent: ₦17,500</small></span><button type="button" data-view-user="John Ade | john@gmail.com | Phone: 0803... | Wallet: ₦2,500 | Funded: ₦20,000 | Spent: ₦17,500 | Last Login: Today 8pm">View Details</button></div><div class="row"><span><b>Mary - mary@gmail.com</b><br><small>Wallet: ₦0 • Funded: ₦5,000 • Spent: ₦5,000</small></span><button type="button" data-view-user="Mary | mary@gmail.com | Wallet: ₦0 | Funded: ₦5,000 | Spent: ₦5,000 | Last Login: Yesterday">View Details</button></div><div id="userHistory" class="va-box" style="display:none"></div><button class="backBtn" type="button" data-back>← Back</button></div>
+
+<div class="card page" id="resellers-page"><h2>All Resellers</h2><div class="row"><span><b>James Data Hub</b><br><small>james.prayer.com • Key: PRAYER-XXXX • Earnings: ₦5,000</small></span><button type="button" onclick="alert('Reseller details + him customers')">View</button></div><button class="backBtn" type="button" data-back>← Back</button></div>
+
+<div class="card page" id="prices-page"><h2>Prices + Plans (From API)</h2><p class="small">When you connect API, click Fetch Plans, all plans go load here.</p><button class="secondary" type="button" id="btnFetchPlans">🔄 Fetch Plans From API Now</button><div id="plansBox" style="margin-top:10px"><div class="row"><span>MTN 1GB - 30 Days<br><small>Provider: ₦250 | Your Price: <input value="270" style="width:80px;padding:5px;display:inline"></small></span><button class="secondary" type="button">Save</button></div><div class="row"><span>MTN 2GB<br><small>Provider: ₦500 | Your Price: <input value="520" style="width:80px;padding:5px;display:inline"></small></span><button class="secondary" type="button">Save</button></div><div class="row"><span>Airtime Discount: <input value="2" style="width:50px;padding:5px;display:inline">%</small></span><button class="secondary" type="button">Save</button></div></div><button class="backBtn" type="button" data-back>← Back</button></div>
+
+<div class="card page" id="apis-page"><h2>My APIs - Owner Only</h2><p class="small">Reseller NO go see this. Only you.</p><label>Payment APIs - Static + Dynamic</label><input placeholder="Payment Point API Key"><input placeholder="XixaPay API Key"><input placeholder="PayVessel API Key"><input placeholder="Flutterwave Public + Secret"><input placeholder="Paystack Public + Secret"><label>Service APIs - Data, Airtime, etc</label><input placeholder="Data Provider 1 API Key"><input placeholder="Data Provider 2 (Backup) API Key"><input placeholder="Airtime Provider 1 API Key"><input placeholder="Electricity Provider API Key"><input placeholder="Cable Provider API Key"><input placeholder="Exam Pin Provider API Key"><button class="secondary" type="button" onclick="alert('APIs saved! Plans go load from these APIs now.')">Save My APIs</button><button class="backBtn" type="button" data-back>← Back</button></div>
+
+<div class="card page" id="template-page"><h2>🎨 Templates & Design</h2><label>Site Name</label><input id="tplSiteName" value="Prayer Internet Services"><label>Main Colour</label><input type="color" id="tplColor" value="#071d49"><label>Your Logo Link</label><input id="tplLogo" placeholder="https://... your logo link"><p><b>Pick Template:</b></p><div class="template active" data-template="Blue"><b>Template 1: Blue Professional</b><br>Clean, like bank app</div><div class="template" data-template="Green"><b>Template 2: Green Fast</b><br>Like Opay style</div><div class="template" data-template="Purple"><b>Template 3: Purple Modern</b><br>Young, modern</div><div class="template" data-template="Dark"><b>Template 4: Dark Premium</b><br>Black + Gold</div><button class="secondary" type="button" id="btnApplyTemplate">Apply Design</button><p id="tplMsg" style="text-align:center"></p><button class="backBtn" type="button" data-back>← Back</button></div>
+
+<div class="card page" id="settings-page"><h2>⚙️ Settings - Many Things</h2><label>Site Name</label><input value="Prayer Internet Services"><label>WhatsApp Number</label><input placeholder="e.g 0803..."><label>Support Email</label><input placeholder="support@prayer.com"><label>Minimum Funding</label><input type="number" value="100"><label>Minimum Withdraw</label><input type="number" value="1000"><label>Withdraw Charge</label><input type="number" value="100"><label>Reseller Join Fee (0 = Free)</label><input type="number" value="0"><label>Referral Bonus</label><input type="number" value="50"><label>Allow New Register?</label><select><option>Yes - Allow</option><option>No - Close</option></select><label>Maintenance Mode?</label><select><option>Off - Site Open</option><option>On - Closed For Repair</option></select><button class="secondary" type="button" onclick="alert('Settings saved!')">Save All Settings</button><button class="backBtn" type="button" data-back>← Back</button></div>
+
+<div class="card page" id="my-earning-page"><h2>💰 Withdraw My Earnings To My Bank</h2><div class="box" style="background:#ecfdf5"><small>My Total Profit</small><b style="color:#059669;font-size:26px">₦48,500</b></div><label>Your Bank Name</label><input id="myBank" placeholder="e.g GTBank"><label>Your Account Number</label><input id="myAcct" placeholder="0123456789"><label>Your Account Name</label><input id="myName" placeholder="Olawale Prayer"><label>Amount To Withdraw</label><input id="myWithdrawAmt" type="number" placeholder="e.g 40000"><label>Where Money Come From?</label><select><option>Payment Point Balance</option><option>XixaPay Balance</option><option>PayVessel Balance</option><option>Flutterwave Balance</option><option>Paystack Balance</option><option>Bank Transfer - Manual</option></select><button class="gold" type="button" id="btnMyWithdraw">Withdraw To My Bank</button><p id="myWithdrawMsg" style="text-align:center"></p><h3>My Past Withdraws</h3><div class="row"><span><b>₦20,000</b><br><small>GTBank • 20 Nov 2026 • Success</small></span><b style="color:green">Paid</b></div><button class="backBtn" type="button" data-back>← Back</button></div>
+
+</main>
+<script>
+function showAdminPage(id){ document.getElementById('adminDash').style.display='none'; document.querySelectorAll('.page').forEach(function(p){p.style.display='none';}); document.getElementById(id).style.display='block'; window.scrollTo(0,0); }
+function backAdmin(){ document.querySelectorAll('.page').forEach(function(p){p.style.display='none';}); document.getElementById('adminDash').style.display='block'; }
+document.addEventListener('click', function(e){
+  var g=e.target.closest('[data-goto]'); if(g){ showAdminPage(g.getAttribute('data-goto')); return; }
+  var b=e.target.closest('[data-back]'); if(b){ backAdmin(); return; }
+  var ap=e.target.closest('[data-approve]'); if(ap){ alert('Approved! Go transfer from your bank app / provider now.'); return; }
+  var rj=e.target.closest('[data-reject]'); if(rj){ alert('Rejected.'); return; }
+  var vu=e.target.closest('[data-view-user]'); if(vu){ var h=document.getElementById('userHistory'); h.style.display='block'; h.innerHTML='<b>Full Details:</b><br>'+vu.getAttribute('data-view-user')+'<br><br><b>History:</b><br>• Data MTN 1GB - ₦270 - Success<br>• Airtime ₦500 - Success<br>• Funding ₦5,000 - Payment Point<br>• Withdraw ₦2,000 - Pending'; return; }
+  var tp=e.target.closest('.template'); if(tp){ document.querySelectorAll('.template').forEach(function(t){t.classList.remove('active');}); tp.classList.add('active'); return; }
+});
+document.getElementById('btnAdminLogin').onclick=function(){ var em=document.getElementById('adminEmail').value.trim(); if(!em) return alert('Enter admin email'); document.getElementById('adminLogin').style.display='none'; document.getElementById('adminDash').style.display='block'; };
+document.getElementById('btnLogout').onclick=function(){ location.reload(); };
+document.getElementById('btnFund').onclick=function(){ var em=document.getElementById('fundEmail').value; var am=document.getElementById('fundAmount').value; if(!em||!am) return alert('Enter customer email and amount'); document.getElementById('fundMsg').textContent='You don credit '+em+' with ₦'+am+'.'; };
+document.getElementById('btnSendNotif').onclick=function(){ var t=document.getElementById('notifTitle').value; var m=document.getElementById('notifMsg').value; if(!t||!m) return alert('Enter Title and Message'); document.getElementById('notifSent').textContent='Notification sent! All users go see am.'; };
+document.getElementById('btnFetchPlans').onclick=function(){ alert('Fetching plans from your API...'); document.getElementById('plansBox').innerHTML += '<div class="row"><span><b>New Plan Loaded From API</b><br><small>MTN 5GB - Provider ₦1,200 | Your Price: 1250</small></span><b style="color:green">Loaded</b></div>'; };
+document.getElementById('btnApplyTemplate').onclick=function(){ var name=document.getElementById('tplSiteName').value; var color=document.getElementById('tplColor').value; document.getElementById('siteTitle').textContent=name.toUpperCase()+' - ADMIN'; document.documentElement.style.setProperty('--main', color); document.getElementById('tplMsg').textContent='Design applied! Colour don change to '+color+'.'; };
+document.getElementById('btnMyWithdraw').onclick=function(){ var amt=document.getElementById('myWithdrawAmt').value; var bank=document.getElementById('myBank').value; var acct=document.getElementById('myAcct').value; if(!amt||!bank||!acct) return alert('Fill Bank, Account Number and Amount'); document.getElementById('myWithdrawMsg').textContent='Withdraw request for ₦'+amt+' to '+bank+' '+acct+' received. E go enter your bank from provider balance.'; };
+</script>
+</body>
+</html>
