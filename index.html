@@ -2,89 +2,182 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prayer Internet Services</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f7fb;
-      color: #172554;
-    }
-    header {
-      background: #071d49;
-      color: white;
-      padding: 22px;
-      text-align: center;
-    }
-    header h1 { margin: 0; font-size: 25px; }
-    header p { color: #cbd5e1; }
-    main {
-      max-width: 900px;
-      margin: 35px auto;
-      padding: 20px;
-    }
-    .welcome {
-      background: white;
-      padding: 30px;
-      border-radius: 15px;
-      text-align: center;
-      box-shadow: 0 4px 15px #0000000d;
-    }
-    .welcome h2 { color: #071d49; }
-    .services {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 15px;
-      margin-top: 25px;
-    }
-    .service {
-      background: white;
-      padding: 25px 12px;
-      border-radius: 12px;
-      text-align: center;
-      font-weight: bold;
-      box-shadow: 0 3px 12px #0000000d;
-    }
-    .service span {
-      display: block;
-      font-size: 30px;
-      margin-bottom: 12px;
-    }
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #64748b;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prayer Internet Services</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172554}
+header{background:#071d49;color:white;padding:25px;text-align:center}
+header h1{font-size:23px;margin:0}
+header p{color:#cbd5e1}
+main{max-width:450px;margin:35px auto;padding:15px}
+.card{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 20px #0001}
+h2{text-align:center;color:#071d49}
+input{width:100%;padding:14px;margin:9px 0;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+button{width:100%;padding:14px;margin-top:12px;background:#071d49;color:white;border:0;border-radius:8px;font-size:16px;font-weight:bold}
+.secondary{background:#0d9488}
+.switch{text-align:center;margin-top:18px}
+.switch a{color:#0d9488;font-weight:bold}
+#message{text-align:center;margin-top:15px;font-size:14px}
+#dashboard{display:none}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.service{background:#eff6ff;padding:22px 10px;text-align:center;border-radius:10px;font-weight:bold}
+footer{text-align:center;padding:25px;color:#64748b}
+</style>
 </head>
 <body>
-  <header>
-    <h1>PRAYER INTERNET SERVICES</h1>
-    <p>Your Reliable VTU Platform</p>
-  </header>
+<header>
+<h1>PRAYER INTERNET SERVICES</h1>
+<p>Your Reliable VTU Platform</p>
+</header>
 
-  <main>
-    <section class="welcome">
-      <h2>Welcome to Prayer Internet Services</h2>
-      <p>Fast, reliable and affordable digital services at your fingertips.</p>
-    </section>
+<main>
+<div class="card" id="authCard">
+<h2 id="formTitle">Customer Login</h2>
 
-    <section class="services">
-      <div class="service"><span>📱</span>Airtime</div>
-      <div class="service"><span>🌐</span>Data</div>
-      <div class="service"><span>💡</span>Electricity</div>
-      <div class="service"><span>📺</span>Cable TV</div>
-      <div class="service"><span>💳</span>Wallet</div>
-      <div class="service"><span>📋</span>Transactions</div>
-    </section>
-  </main>
+<form id="authForm">
+<input id="fullName" placeholder="Full Name" style="display:none">
+<input id="email" type="email" placeholder="Email Address" required>
+<input id="password" type="password" placeholder="Password (minimum 6 characters)" minlength="6" required>
+<button id="submitBtn" type="submit">Login</button>
+</form>
 
-  <footer>
-    <p>© 2026 Prayer Internet Services</p>
-    <p>Powered by Olawale Prayer</p>
-  </footer>
+<div class="switch">
+<span id="switchText">Don't have an account?</span>
+<a href="#" id="switchMode">Register</a>
+</div>
+<p id="message"></p>
+</div>
+
+<div class="card" id="dashboard">
+<h2>Welcome!</h2>
+<p id="welcomeText" style="text-align:center"></p>
+<h3>Your Services</h3>
+<div class="services">
+<div class="service">📱<br>Airtime</div>
+<div class="service">🌐<br>Data</div>
+<div class="service">💡<br>Electricity</div>
+<div class="service">📺<br>Cable TV</div>
+<div class="service">💳<br>Wallet</div>
+<div class="service">📋<br>Transactions</div>
+</div>
+<button id="logoutBtn" class="secondary">Logout</button>
+<p id="dashboardMessage"></p>
+</div>
+</main>
+
+<footer>
+<p>© 2026 Prayer Internet Services</p>
+<p>Powered by Olawale Prayer</p>
+</footer>
+
+<script type="module">
+import { createClient } from
+'https://esm.sh/@supabase/supabase-js@2';
+
+const supabase = createClient(
+'https://ixnagmqqvwsiisurulca.supabase.co',
+'sb_publishable_YTarOq9a256jTv4Ds-T3ZQ_eDO9nXff'
+);
+
+let registering = false;
+
+const form = document.getElementById('authForm');
+const message = document.getElementById('message');
+
+document.getElementById('switchMode').onclick = (e) => {
+e.preventDefault();
+registering = !registering;
+
+document.getElementById('formTitle').textContent =
+registering ? 'Create Your Account' : 'Customer Login';
+
+document.getElementById('fullName').style.display =
+registering ? 'block' : 'none';
+
+document.getElementById('fullName').required = registering;
+
+document.getElementById('submitBtn').textContent =
+registering ? 'Create Account' : 'Login';
+
+document.getElementById('switchText').textContent =
+registering ? 'Already have an account?' : "Don't have an account?";
+
+document.getElementById('switchMode').textContent =
+registering ? 'Login' : 'Register';
+
+message.textContent = '';
+};
+
+form.addEventListener('submit', async (e) => {
+e.preventDefault();
+message.textContent = 'Please wait...';
+
+const email = document.getElementById('email').value.trim();
+const password = document.getElementById('password').value;
+
+let result;
+
+if (registering) {
+const fullName = document.getElementById('fullName').value.trim();
+
+result = await supabase.auth.signUp({
+email,
+password,
+options: {
+data: { full_name: fullName }
+}
+});
+} else {
+result = await supabase.auth.signInWithPassword({
+email,
+password
+});
+}
+
+if (result.error) {
+message.textContent = result.error.message;
+return;
+}
+
+if (registering && !result.data.session) {
+message.textContent =
+'Account created! Please check your email to confirm your account before logging in.';
+return;
+}
+
+if (result.data.session) {
+showDashboard(result.data.user);
+}
+});
+
+function showDashboard(user) {
+document.getElementById('authCard').style.display = 'none';
+document.getElementById('dashboard').style.display = 'block';
+
+document.getElementById('welcomeText').textContent =
+'Welcome, ' + (user.user_metadata?.full_name || user.email);
+}
+
+document.getElementById('logoutBtn').onclick = async () => {
+await supabase.auth.signOut();
+document.getElementById('dashboard').style.display = 'none';
+document.getElementById('authCard').style.display = 'block';
+document.getElementById('dashboardMessage').textContent = '';
+};
+
+const { data } = await supabase.auth.getSession();
+
+if (data.session) {
+showDashboard(data.session.user);
+}
+
+supabase.auth.onAuthStateChange((event, session) => {
+if (event === 'SIGNED_IN' && session) {
+showDashboard(session.user);
+}
+});
+</script>
 </body>
 </html>
